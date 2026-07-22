@@ -1,0 +1,8 @@
+providers:
+  architecture: "chatgpt"
+  coding: "cursor"
+  autocomplete: "copilot"
+  research: "gemini"
+  writing: "claude"
+
+default_fallback: "gemini"

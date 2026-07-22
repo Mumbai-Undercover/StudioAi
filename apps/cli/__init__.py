@@ -1,0 +1,3 @@
+"""
+StudioAI CLI Application Package.
+"""

@@ -1,0 +1,13 @@
+project:
+  name: "Mumbai Undercover"
+  version: "1.0.0"
+  engine: "Unreal Engine 5.8"
+
+repositories:
+  game: "../MumbaiUndercover"
+  docs: "../docs"
+  github_org: "https://github.com/Mumbai-Undercover"
+
+settings:
+  artifacts_dir: ".studioai/artifacts"
+  log_level: "INFO"

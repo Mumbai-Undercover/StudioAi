@@ -1,0 +1,30 @@
+workflows:
+  Feature:
+    name: "Create Feature Workspace"
+    description: "Generates feature workspace, research document, architecture RFC, initial code, tests, and pull request."
+    steps:
+      - create_branch
+      - run_research
+      - create_architecture_rfc
+      - generate_code
+      - run_tests
+      - code_review
+      - update_docs
+      - commit
+      - create_pr
+
+  CodeReview:
+    name: "Review Staged Code Changes"
+    description: "Runs static check and AI code review on staged changes."
+    steps:
+      - get_diff
+      - review_code
+      - generate_summary
+
+  DocumentationUpdate:
+    name: "Update Documentation"
+    description: "Scans repository changes and updates README / API documentation."
+    steps:
+      - scan_repo
+      - generate_docs
+      - update_markdown

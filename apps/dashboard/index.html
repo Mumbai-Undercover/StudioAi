@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudioAI Autonomous Engineering Operating System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">⚡</div>
+                <div class="brand-text">StudioAI <span class="badge-v1">v1.0 OS</span></div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#overview" class="nav-item active">📊 Overview & Telemetry</a>
+                <a href="#features" class="nav-item">🚀 Active Features</a>
+                <a href="#providers" class="nav-item">🤖 Provider Matrix</a>
+                <a href="#graph" class="nav-item">🧠 Knowledge Graph</a>
+                <a href="#logs" class="nav-item">📜 Live Audit Logs</a>
+            </nav>
+            <div class="system-status">
+                <div class="status-indicator online"></div>
+                <span>Engine Online (127.0.0.1:8000)</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-header">
+                <div>
+                    <h1 class="page-title">Engineering Orchestration Dashboard</h1>
+                    <p class="page-subtitle">Mumbai Undercover | Unreal Engine 5.8 Game & AI Platform</p>
+                </div>
+                <div class="header-actions">
+                    <button id="btn-run-feature" class="btn btn-primary">+ Run Autonomous Goal</button>
+                    <button id="btn-refresh" class="btn btn-secondary">🔄 Refresh Metrics</button>
+                </div>
+            </header>
+
+            <!-- Key Metric Cards -->
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Active Features</div>
+                    <div class="metric-value" id="val-features">4</div>
+                    <div class="metric-sub">Scoped in .studioai/features/</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">AI Providers</div>
+                    <div class="metric-value" id="val-providers">8</div>
+                    <div class="metric-sub">Circuit Breaker Failover Active</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Total Token Spend</div>
+                    <div class="metric-value" id="val-tokens">142,850</div>
+                    <div class="metric-sub">~$0.28 USD estimated</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Knowledge Graph Nodes</div>
+                    <div class="metric-value" id="val-graph-nodes">412</div>
+                    <div class="metric-sub">C++ Headers & Blueprint Symbols</div>
+                </div>
+            </section>
+
+            <!-- Active Features Table -->
+            <section class="panel-section" id="features">
+                <div class="panel-header">
+                    <h2>🚀 Active Features Lifecycle</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Feature Name</th>
+                                <th>Goal / Objective</th>
+                                <th>Git Branch</th>
+                                <th>Status</th>
+                                <th>Artifacts</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbl-features-body">
+                            <tr>
+                                <td class="font-mono">PoliceAIPerception</td>
+                                <td>Implement Police AI Perception System</td>
+                                <td class="font-mono">feature/police-ai</td>
+                                <td><span class="badge badge-active">ACTIVE</span></td>
+                                <td>3 Managed</td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono">BankHeistQuest</td>
+                                <td>Generate Quest Manager & Objectives</td>
+                                <td class="font-mono">feature/bank-heist</td>
+                                <td><span class="badge badge-review">REVIEW</span></td>
+                                <td>4 Managed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Provider Capability Grid -->
+            <section class="panel-section" id="providers">
+                <div class="panel-header">
+                    <h2>🤖 AI Provider Capability Matrix & Latency</h2>
+                </div>
+                <div class="providers-grid" id="providers-grid">
+                    <!-- Dynamic Provider Cards Inserted Here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

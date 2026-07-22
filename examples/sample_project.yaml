@@ -1,0 +1,12 @@
+project:
+  name: "Sample Game Project"
+  version: "0.1.0"
+  engine: "Unreal Engine 5.8"
+
+repositories:
+  game: "../SampleGame"
+  docs: "../SampleDocs"
+
+settings:
+  artifacts_dir: ".studioai/artifacts"
+  log_level: "DEBUG"
