@@ -100,6 +100,38 @@ class CapabilityRegistry:
                 supports_offline=True,
             )
         )
+        self.register_profile(
+            ProviderCapabilityProfile(
+                name="SuperCode",
+                strengths=["cli_autonomy", "coding", "agentic_workflow", "fullstack"],
+                speed_rating=9.5,
+                cost_per_1k_tokens=0.0015,
+                context_window=200000,
+                supports_offline=False,
+            )
+        )
+        self.register_profile(
+            ProviderCapabilityProfile(
+                name="OpenCode",
+                strengths=["cli_autonomy", "coding", "agentic_workflow", "fullstack", "terminal_agent"],
+                speed_rating=9.2,
+                cost_per_1k_tokens=0.0015,
+                context_window=200000,
+                supports_offline=False,
+            )
+        )
+        self.register_profile(
+            ProviderCapabilityProfile(
+                name="Modly",
+                strengths=["3d_mesh_generation", "ai_modeling", "local_inference", "game_asset", "character_mesh"],
+                speed_rating=7.5,
+                cost_per_1k_tokens=0.0,
+                context_window=0,
+                supports_offline=True,
+            )
+        )
+
+
 
     def register_profile(self, profile: ProviderCapabilityProfile) -> None:
         self._profiles[profile.name.lower()] = profile

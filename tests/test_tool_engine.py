@@ -22,10 +22,12 @@ def test_shell_tool_execution():
     assert res["success"] is True
 
 
-def test_unreal_tool_simulation():
+def test_unreal_tool_simulation(monkeypatch):
+    monkeypatch.setenv("STUDIOAI_MODE", "mock")
     unreal = UnrealTool()
     res = unreal.build_project("Game.uproject")
     assert res["success"] is True
+    assert res.get("status") == "SIMULATED"
 
 
 def test_unreal_tool_generators():

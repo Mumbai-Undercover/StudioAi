@@ -11,3 +11,11 @@ repositories:
 settings:
   artifacts_dir: ".studioai/artifacts"
   log_level: "INFO"
+  production:
+    unreal_project: "L:/MumbaiUndercover/MumbaiUndercover/MumbaiUndercover.uproject"
+    unreal_content: "L:/MumbaiUndercover/MumbaiUndercover/Content"
+    staging_dir: ".studioai/staging"
+    manifest_dir: ".studioai/manifests"
+    unreal_command_dir: ".studioai/unreal_commands"
+    unreal_result_dir: ".studioai/unreal_results"
+    vertical_slice: "COLABA"

@@ -10,8 +10,8 @@ import yaml
 from pydantic import BaseModel, Field
 
 
-def load_dotenv_file(env_path: Path | str = ".env") -> None:
-    """Loads key-value pairs from a .env file into os.environ if not already set."""
+def load_dotenv_file(env_path: Path | str = ".env", override: bool = False) -> None:
+    """Loads key-value pairs from a .env file into os.environ."""
     path = Path(env_path).resolve()
     if not path.exists():
         return
@@ -24,7 +24,7 @@ def load_dotenv_file(env_path: Path | str = ".env") -> None:
             key, value = line.split("=", 1)
             key = key.strip()
             value = value.strip().strip("'\"")
-            if key and key not in os.environ:
+            if key and (override or key not in os.environ):
                 os.environ[key] = value
     except Exception:
         pass

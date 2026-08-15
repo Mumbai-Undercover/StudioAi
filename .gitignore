@@ -50,5 +50,8 @@ htmlcov/
 
 # StudioAI runtime output
 .studioai/
+.pytest_tmp/
+*.zip
 logs/
 artifacts/
+

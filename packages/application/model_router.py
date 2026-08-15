@@ -90,6 +90,7 @@ class ModelRouter:
             from packages.infrastructure.providers.huggingface_provider import HuggingFaceProvider
             from packages.infrastructure.providers.ollama_provider import OllamaProvider
             from packages.infrastructure.providers.openai_provider import OpenAIProvider
+            from packages.infrastructure.providers.opencode_provider import OpenCodeProvider
             from packages.infrastructure.providers.qwen_provider import QwenProvider
 
             self.register_provider("gemini", GeminiProvider())
@@ -100,6 +101,8 @@ class ModelRouter:
             self.register_provider("deepseek", DeepSeekProvider())
             self.register_provider("qwen", QwenProvider())
             self.register_provider("huggingface", HuggingFaceProvider())
+            self.register_provider("opencode", OpenCodeProvider())
+
 
         if not self._providers:
             logger.warning("No providers registered in ModelRouter")

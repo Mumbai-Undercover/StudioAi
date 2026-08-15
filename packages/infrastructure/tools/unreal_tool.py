@@ -2,11 +2,13 @@
 Unreal Engine Integration Tool Abstraction.
 """
 
+import os
 from pathlib import Path
 from typing import Any
 
 from loguru import logger
 
+from packages.core.production_mode import is_mock_mode, is_production_mode
 from packages.infrastructure.tools.base import BaseTool
 from packages.infrastructure.tools.shell_tool import ShellTool
 
@@ -18,7 +20,9 @@ class UnrealTool(BaseTool):
     description = "Automates Unreal Engine project builds, cooking, packaging, and test runs."
 
     def __init__(self, engine_path: Path | str | None = None) -> None:
-        self.engine_path = Path(engine_path) if engine_path else None
+        env_path = os.environ.get("UNREAL_ENGINE_PATH")
+        resolved = engine_path or env_path
+        self.engine_path = Path(resolved) if resolved else None
         self.shell = ShellTool()
 
     def build_project(self, uproject_path: str, config: str = "Development") -> dict[str, Any]:
@@ -26,12 +30,21 @@ class UnrealTool(BaseTool):
         logger.info(f"UnrealTool building project: {uproject_path} [{config}]")
 
         if not self.engine_path or not self.engine_path.exists():
-            logger.info("UnrealTool (Simulated): Engine path not configured. Simulating build.")
+            if is_production_mode():
+                return {
+                    "success": False,
+                    "exit_code": -1,
+                    "stdout": "",
+                    "stderr": "BUILD BLOCKED: UNREAL_ENGINE_PATH not configured",
+                    "status": "UNKNOWN",
+                }
+            logger.info("UnrealTool (Mock): Engine path not configured. Simulating build.")
             return {
                 "success": True,
                 "exit_code": 0,
                 "stdout": "Build Succeeded (Simulated RunUAT)",
                 "stderr": "",
+                "status": "SIMULATED",
             }
 
         uat_script = self.engine_path / "Engine" / "Build" / "BatchFiles" / "RunUAT.bat"
@@ -41,11 +54,28 @@ class UnrealTool(BaseTool):
     def run_tests(self, uproject_path: str, test_name: str = "All") -> dict[str, Any]:
         """Runs Unreal Engine automation tests."""
         logger.info(f"UnrealTool running automation tests: {test_name}")
+        if is_production_mode():
+            if not self.engine_path or not self.engine_path.exists():
+                return {
+                    "success": False,
+                    "exit_code": -1,
+                    "stdout": "",
+                    "stderr": "TEST NOT RUN: UNREAL_ENGINE_PATH not configured",
+                    "status": "NOT_RUN",
+                }
+            return {
+                "success": False,
+                "exit_code": -1,
+                "stdout": "",
+                "stderr": "TEST NOT RUN: Unreal automation test runner not yet implemented",
+                "status": "NOT_RUN",
+            }
         return {
             "success": True,
             "exit_code": 0,
-            "stdout": f"Passed automation test suite: {test_name}",
+            "stdout": f"Passed automation test suite: {test_name} (SIMULATED)",
             "stderr": "",
+            "status": "SIMULATED",
         }
 
     def generate_npc(self, npc_name: str) -> dict[str, str]:

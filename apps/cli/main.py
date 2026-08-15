@@ -33,8 +33,10 @@ from packages.infrastructure.providers.gemini_provider import GeminiProvider
 from packages.infrastructure.providers.groq_provider import GroqProvider
 from packages.infrastructure.providers.ollama_provider import OllamaProvider
 from packages.infrastructure.providers.openai_provider import OpenAIProvider
+from packages.infrastructure.providers.opencode_provider import OpenCodeProvider
 from packages.infrastructure.scanners.workspace_scanner import WorkspaceScanner
 from packages.infrastructure.tools.git_tool import GitTool
+from packages.infrastructure.tools.opencode_tool import OpenCodeTool
 from packages.infrastructure.tools.registry import ToolRegistry
 from packages.infrastructure.tools.unreal_tool import UnrealTool
 
@@ -80,11 +82,14 @@ def _initialize_system() -> tuple[
     groq = GroqProvider()
     ollama = OllamaProvider()
     claude = ClaudeProvider()
+    opencode = OpenCodeProvider()
     router.register_provider("gemini", gemini)
     router.register_provider("chatgpt", openai)
     router.register_provider("groq", groq)
     router.register_provider("ollama", ollama)
     router.register_provider("claude", claude)
+    router.register_provider("opencode", opencode)
+
 
     # Agents & Workflows
     agents = AgentEngine(router)
@@ -480,6 +485,16 @@ def doctor_cmd() -> None:
     )
     checks.append(("Unreal Engine Tool", unreal_status))
 
+    # 5. OpenCode AI CLI check
+    opencode_tool = OpenCodeTool()
+    opencode_status = (
+        f"[green]Installed[/green] ({opencode_tool.get_version()})"
+        if opencode_tool.is_installed()
+        else "[yellow]Not installed[/yellow] (Run: npm i -g opencode-ai)"
+    )
+    checks.append(("OpenCode AI CLI", opencode_status))
+
+
     table = Table(show_header=True, header_style="bold magenta")
     table.add_column("Component", style="cyan")
     table.add_column("Status", style="bold")
@@ -831,5 +846,18 @@ def build_cmd(
         console.print(f"[red]✗ Unreal Engine Build failed:[/red] {result['stderr']}")
 
 
+@app.command("server")
+def server_cmd(
+    host: str = typer.Option("127.0.0.1", "--host", "-h", help="Host address"),
+    port: int = typer.Option(8000, "--port", "-p", help="Port number"),
+    reload: bool = typer.Option(False, "--reload", "-r", help="Enable auto-reload"),
+) -> None:
+    """Start StudioAI FastAPI & WebSocket Server Endpoint."""
+    import uvicorn
+    console.print(f"[bold cyan]Starting StudioAI Server on {host}:{port}...[/bold cyan]")
+    uvicorn.run("packages.infrastructure.web.server:app", host=host, port=port, reload=reload)
+
+
 if __name__ == "__main__":
     app()
+

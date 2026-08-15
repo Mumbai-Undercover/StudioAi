@@ -12,4 +12,5 @@ def test_dashboard_files_exist():
     assert (dashboard_dir / "app.js").exists()
 
     html_content = (dashboard_dir / "index.html").read_text(encoding="utf-8")
-    assert "Engineering Orchestration Dashboard" in html_content
+    assert "StudioAI Production OS" in html_content
+    assert "Production OS v3" in html_content
